@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Forge</title>
+  <!-- Connect the CSS file (the looks) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="top">
+    <div class="hero-text">
+      <h1>PC Forge</h1>
+      <p>Pick your parts. We add up the price and check they work together.</p>
+      <div class="chips">
+        <span>7 part types</span>
+        <span>Live compatibility check</span>
+        <span>3 ready-made builds</span>
+      </div>
+    </div>
+
+    <!-- Drawing of a PC case, made with SVG (code, not a picture file).
+         The fans spin and the light strip changes color using CSS animations. -->
+    <svg class="hero-pc" viewBox="0 0 220 260" role="img" aria-label="Illustration of a gaming PC">
+      <defs>
+        <!-- one fan shape, reused three times below -->
+        <g id="fanShape">
+          <circle r="27" class="fan-ring"/>
+          <g class="blades">
+            <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0"/>
+            <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(72)"/>
+            <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(144)"/>
+            <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(216)"/>
+            <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(288)"/>
+          </g>
+          <circle r="4" class="hub"/>
+        </g>
+        <linearGradient id="rgbGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff4fa3"/>
+          <stop offset="0.5" stop-color="#38d6ff"/>
+          <stop offset="1" stop-color="#8b5cf6"/>
+        </linearGradient>
+      </defs>
+
+      <!-- case body and glass panel -->
+      <rect x="30" y="10" width="160" height="240" rx="14" class="case-body"/>
+      <rect x="42" y="22" width="136" height="216" rx="8" class="case-glass"/>
+
+      <!-- light strip on the left edge -->
+      <rect x="48" y="30" width="5" height="200" rx="2.5" fill="url(#rgbGrad)" class="rgb-strip"/>
+
+      <!-- three spinning fans -->
+      <g transform="translate(125 64)"><g class="spin"><use href="#fanShape"/></g></g>
+      <g transform="translate(125 128)"><g class="spin slow"><use href="#fanShape"/></g></g>
+      <g transform="translate(125 192)"><g class="spin"><use href="#fanShape"/></g></g>
+
+      <!-- tiny power button -->
+      <circle cx="110" cy="244" r="3" class="power-dot"/>
+    </svg>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===== LEFT SIDE: choosing parts ===== -->
+    <section class="builder">
+
+      <!-- Preset buttons -->
+      <div class="panel">
+        <h2>Start from a preset</h2>
+        <div class="btn-row">
+          <button type="button" data-preset="budget">Budget</button>
+          <button type="button" data-preset="gaming">Gaming</button>
+          <button type="button" data-preset="editing">Video editing</button>
+          <button type="button" id="clearBtn" class="ghost">Clear all</button>
+        </div>
+      </div>
+
+      <!-- The dropdowns are created by JavaScript and placed here -->
+      <div class="panel">
+        <h2>Choose your parts</h2>
+        <div id="selectors"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== RIGHT SIDE: summary ===== -->
+    <aside class="summary">
+
+      <div class="panel">
+        <h2>Your build <span id="partCount" class="badge">0/7</span></h2>
+        <ul id="partList"></ul>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="totalPrice">0 DZD</strong>
+        </div>
+
+        <label for="budgetInput">Budget limit (DZD)</label>
+        <input id="budgetInput" type="number" min="0" step="5000" placeholder="Example: 200000">
+        <p id="budgetMsg" class="note"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Compatibility</h2>
+        <p id="verdict" class="verdict">Pick some parts to start.</p>
+        <ul id="checkList"></ul>
+      </div>
+
+      <div class="panel">
+        <h2>Estimated performance</h2>
+
+        <div class="meter">
+          <span>Gaming</span>
+          <div class="bar"><div id="barGaming"></div></div>
+          <em id="numGaming">0</em>
+        </div>
+        <div class="meter">
+          <span>Video editing</span>
+          <div class="bar"><div id="barEditing"></div></div>
+          <em id="numEditing">0</em>
+        </div>
+        <div class="meter">
+          <span>Office work</span>
+          <div class="bar"><div id="barOffice"></div></div>
+          <em id="numOffice">0</em>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Save your build</h2>
+        <div class="btn-row">
+          <button type="button" id="saveBtn">Save</button>
+          <button type="button" id="loadBtn">Load saved</button>
+        </div>
+        <p id="saveMsg" class="note"></p>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer>
+    <p>Prices are sample data (converted to Algerian dinars) for a college project, not live shop prices.</p>
+  </footer>
+
+  <!-- Connect the JavaScript file (the behavior) -->
+  <script src="script.js"></script>
+</body>
+</html>

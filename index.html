@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to PC Forge</title>
+  <!-- The intro page has its own small CSS and JavaScript files -->
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+
+  <main class="intro">
+
+    <!-- PC drawing (same SVG as the builder page). It is inside a <div>
+         because the div does the fading and the drawing does the floating. -->
+    <div class="fade-in" style="--d: 0.2s">
+      <svg class="hero-pc" viewBox="0 0 220 260" role="img" aria-label="Illustration of a gaming PC">
+        <defs>
+          <g id="fanShape">
+            <circle r="27" class="fan-ring"/>
+            <g class="blades">
+              <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0"/>
+              <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(72)"/>
+              <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(144)"/>
+              <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(216)"/>
+              <path d="M0 0 C 9 -10 9 -22 0 -25 C -9 -22 -7 -10 0 0" transform="rotate(288)"/>
+            </g>
+            <circle r="4" class="hub"/>
+          </g>
+          <linearGradient id="rgbGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff4fa3"/>
+            <stop offset="0.5" stop-color="#38d6ff"/>
+            <stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="30" y="10" width="160" height="240" rx="14" class="case-body"/>
+        <rect x="42" y="22" width="136" height="216" rx="8" class="case-glass"/>
+        <rect x="48" y="30" width="5" height="200" rx="2.5" fill="url(#rgbGrad)" class="rgb-strip"/>
+
+        <g transform="translate(125 64)"><g class="spin"><use href="#fanShape"/></g></g>
+        <g transform="translate(125 128)"><g class="spin slow"><use href="#fanShape"/></g></g>
+        <g transform="translate(125 192)"><g class="spin"><use href="#fanShape"/></g></g>
+
+        <circle cx="110" cy="244" r="3" class="power-dot"/>
+      </svg>
+    </div>
+
+    <!-- Each piece fades in one after another.
+         "--d" is the delay before it starts (CSS reads it). -->
+    <p class="kicker fade-in" style="--d: 0.9s">A college web project</p>
+    <h1 class="fade-in" style="--d: 1.2s">PC Forge</h1>
+    <p class="tagline fade-in" style="--d: 1.6s">
+      Pick the parts, check that they fit together, and see the price .
+    </p>
+
+    <ul class="points fade-in" style="--d: 2s">
+      <li>Live compatibility checks</li>
+      <li>Ready-made builds</li>
+      <li>Performance estimates</li>
+    </ul>
+
+    <!-- A normal link to the main page. JavaScript adds the fade-out. -->
+    <div class="fade-in" style="--d: 2.4s">
+      <a id="startLink" class="start" href="builder.html">Start building</a>
+    </div>
+
+  </main>
+
+  <script src="intro.js"></script>
+</body>
+</html>

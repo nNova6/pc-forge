@@ -1,0 +1,174 @@
+/* =====================================================
+   INTRO.CSS - styling for the welcome page
+   ===================================================== */
+
+:root {
+  --bg: #121724;
+  --line: #36415d;
+  --text: #e8edf7;
+  --muted: #94a3bd;
+  --accent: #ff6b4a;
+  --accent-2: #ffb347;
+  --cyan: #38d6ff;
+  --good: #dc7d3d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  /* two colored glows + a faint grid, like the main page */
+  background-image:
+    radial-gradient(800px 480px at 50% 20%, rgba(56, 214, 255, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 10% 100%, rgba(255, 107, 74, 0.14), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+}
+
+/* ---------- Centered content ---------- */
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  /* used for the fade-out when the button is clicked */
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* JavaScript adds the class "leaving" to <body> after the click */
+body.leaving .intro {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+/* ---------- The fade-in effect ----------
+   Everything with class "fade-in" starts invisible, then
+   slides up and fades in. Each one has its own delay (--d). */
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Text ---------- */
+.kicker {
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-size: clamp(3.2rem, 10vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ffffff 0%, var(--accent-2) 45%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  max-width: 460px;
+  margin: 14px 0 20px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.points li {
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cyan);
+  background: rgba(56, 214, 255, 0.07);
+}
+
+/* ---------- Start button ---------- */
+.start {
+  display: inline-block;
+  padding: 14px 38px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #1a1209;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  border-radius: 999px;
+  box-shadow: 0 0 0 0 rgba(255, 107, 74, 0.6);
+  animation: glow 2.2s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.start:hover { transform: translateY(-3px) scale(1.04); }
+.start:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+/* a soft pulsing ring around the button */
+@keyframes glow {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 107, 74, 0.55); }
+  70%  { box-shadow: 0 0 0 18px rgba(255, 107, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 107, 74, 0); }
+}
+
+/* ---------- PC drawing (same styles as the main page) ---------- */
+.hero-pc {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 0 26px rgba(56, 214, 255, 0.3));
+  animation: float 5s ease-in-out infinite;
+}
+
+.case-body  { fill: #232c42; stroke: var(--line); stroke-width: 2; }
+.case-glass { fill: rgba(56, 214, 255, 0.05); stroke: rgba(56, 214, 255, 0.35); stroke-width: 1.5; }
+.fan-ring   { fill: #141a2a; stroke: var(--line); stroke-width: 2; }
+.blades path { fill: rgba(56, 214, 255, 0.55); }
+.hub        { fill: var(--accent); }
+.power-dot  { fill: var(--good); animation: blink 2s ease-in-out infinite; }
+
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 2.2s linear infinite;
+}
+.spin.slow { animation-duration: 3.4s; }
+
+.rgb-strip { animation: hue 6s linear infinite; }
+
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes hue   { to { filter: hue-rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .hero-pc { width: 150px; }
+}
+
+/* If the person turned off animations in their system settings,
+   show everything right away instead of fading it in. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .fade-in { opacity: 1; }
+}

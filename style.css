@@ -1,0 +1,403 @@
+/* =====================================================
+   STYLE.CSS - the "clothes" of the website
+   Colors are variables at the top: change one line and
+   the color changes everywhere.
+   ===================================================== */
+
+:root {
+  --bg: #121724;        /* page background */
+  --panel: #1d2536;     /* boxes */
+  --panel-2: #29324a;   /* inputs and hover */
+  --line: #36415d;      /* borders */
+  --text: #e8edf7;      /* main text */
+  --muted: #94a3bd;     /* lighter text */
+  --accent: #ff6b4a;    /* coral accent */
+  --accent-2: #ffb347;  /* warm yellow (gradients) */
+  --cyan: #38d6ff;      /* cool glow color */
+  --good: #3ddc97;      /* compatible / within budget */
+  --bad: #ff5d73;       /* problem / over budget */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+  background-color: var(--bg);
+  /* Layers (top to bottom): two colored glows + a faint grid, all made with CSS */
+  background-image:
+    radial-gradient(800px 420px at 90% -5%, rgba(56, 214, 255, 0.16), transparent 60%),
+    radial-gradient(700px 380px at 0% 0%, rgba(255, 107, 74, 0.14), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+/* ---------- Hero header ---------- */
+.top {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3.4rem;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  /* gradient text */
+  background: linear-gradient(90deg, #ffffff 0%, var(--accent-2) 45%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text p { margin: 8px 0 14px; color: var(--muted); max-width: 420px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cyan);
+  background: rgba(56, 214, 255, 0.07);
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* small colored bar before each panel title */
+h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(var(--accent-2), var(--accent));
+}
+
+.badge {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-family: Consolas, monospace;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+}
+
+/* ---------- Hero PC drawing (SVG) ---------- */
+.hero-pc {
+  width: 190px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 22px rgba(56, 214, 255, 0.25));
+  animation: float 5s ease-in-out infinite;
+}
+
+.case-body  { fill: #232c42; stroke: var(--line); stroke-width: 2; }
+.case-glass { fill: rgba(56, 214, 255, 0.05); stroke: rgba(56, 214, 255, 0.35); stroke-width: 1.5; }
+
+.fan-ring { fill: #141a2a; stroke: var(--line); stroke-width: 2; }
+.blades path { fill: rgba(56, 214, 255, 0.55); }
+.hub { fill: var(--accent); }
+.power-dot { fill: var(--good); animation: blink 2s ease-in-out infinite; }
+
+.spin {
+  transform-box: fill-box;      /* spin around the middle of the fan */
+  transform-origin: center;
+  animation: spin 2.2s linear infinite;
+}
+.spin.slow { animation-duration: 3.4s; }
+
+.rgb-strip { animation: hue 6s linear infinite; }
+
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes hue   { to { filter: hue-rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes blink { 50% { opacity: 0.25; } }
+@keyframes pop   { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ---------- Two column layout ---------- */
+.layout {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* The summary column stays in view while scrolling on big screens */
+.summary { position: sticky; top: 12px; }
+
+/* ---------- Panels (the boxes) ---------- */
+.panel {
+  position: relative;
+  background: linear-gradient(160deg, #243049 0%, var(--panel) 55%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* thin glowing line along the top edge of every panel */
+.panel::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--accent), transparent);
+  opacity: 0.7;
+}
+
+/* ---------- Part cards (one per dropdown) ---------- */
+.field {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: rgba(10, 14, 24, 0.35);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.field:hover { transform: translateY(-2px); border-color: var(--cyan); }
+
+/* a card lights up once a part is chosen (class added by JavaScript) */
+.field.chosen {
+  border-left-color: var(--accent);
+  box-shadow: 0 0 18px rgba(255, 107, 74, 0.18);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.field.chosen .icon { stroke: var(--accent-2); }
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+select:focus, input:focus, button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+/* ---------- Part photos ---------- */
+.preview:empty { display: none; }
+.preview { margin-top: 10px; }
+
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 140px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  animation: pop 0.35s ease-out;
+}
+
+.photo.thumb {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  animation: none;
+}
+
+.photo.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, var(--panel-2), var(--panel-2) 8px, #2f3955 8px, #2f3955 16px);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 9px 18px;
+  color: #1a1209;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 107, 74, 0.4); }
+button:active { transform: translateY(0); }
+
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+button.ghost:hover { box-shadow: none; border-color: var(--cyan); }
+
+/* ---------- Build summary ---------- */
+#partList, #checkList { list-style: none; padding: 0; margin: 0; }
+
+#partList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  animation: slide 0.3s ease-out;
+}
+
+#partList .part-name { flex: 1; min-width: 0; }
+#partList .cat { color: var(--muted); display: block; font-size: 0.8rem; }
+#partList .price { font-family: Consolas, monospace; white-space: nowrap; color: var(--accent-2); }
+#partList .empty { color: var(--muted); }
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0 10px;
+  font-size: 1.1rem;
+}
+
+#totalPrice {
+  font-family: Consolas, monospace;
+  font-size: 2.2rem;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(56, 214, 255, 0.45);
+}
+
+.summary label { margin-top: 6px; }
+
+.note { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+.note.good { color: var(--good); }
+.note.bad  { color: var(--bad); }
+
+/* ---------- Compatibility ---------- */
+.verdict {
+  font-weight: 700;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+.verdict.good { color: var(--good); background: rgba(61, 220, 151, 0.12); }
+.verdict.bad  { color: var(--bad);  background: rgba(255, 93, 115, 0.12); }
+
+#checkList li {
+  display: flex;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  background: var(--panel-2);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  animation: slide 0.3s ease-out;
+}
+/* tick or cross drawn with CSS, no image needed */
+#checkList li::before { font-weight: 700; }
+#checkList li.ok::before  { content: "\2713"; color: var(--good); }
+#checkList li.bad::before { content: "\2715"; color: var(--bad); }
+
+/* ---------- Performance bars ---------- */
+.meter {
+  display: grid;
+  grid-template-columns: 100px 1fr 34px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.meter em { font-style: normal; font-family: Consolas, monospace; text-align: right; }
+
+.bar {
+  height: 14px;
+  background: rgba(10, 14, 24, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  width: 0%;                    /* JavaScript changes this */
+  border-radius: 7px;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* each bar has its own color gradient and glow */
+#barGaming  { background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px rgba(255, 107, 74, 0.6); }
+#barEditing { background: linear-gradient(90deg, #8b5cf6, var(--cyan));           box-shadow: 0 0 10px rgba(139, 92, 246, 0.6); }
+#barOffice  { background: linear-gradient(90deg, var(--good), var(--cyan));       box-shadow: 0 0 10px rgba(61, 220, 151, 0.5); }
+
+footer {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; }
+  h1 { font-size: 2.4rem; }
+  .hero-pc { width: 110px; }
+  .chips { display: none; }
+}
+
+/* People who turn off animations in their system settings get a still page */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Fade in when the page opens (used after the intro page) ---------- */
+body { animation: pageIn 0.9s ease-out; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
